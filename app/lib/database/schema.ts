@@ -1,93 +1,52 @@
-/**
- * DATABASE SCHEMA DESIGN
- * 
- * This file defines the database structure for the marketplace.
- * Designed for MongoDB but compatible with SQL (PostgreSQL, MySQL).
- */
-
-// ============================================
-// SELLERS COLLECTION/TABLE
-// ============================================
-
 export interface SellerSchema {
-  _id: string;                    // Primary Key
-  name: string;                   // Indexed
-  email: string;                  // Unique, Indexed
+  _id: string;                    
+  name: string;                   
+  email: string;                  
   bio: string;
   profileImage: string;
   bannerImage: string;
   categories: string[];           // Array of categories
-  rating: number;                 // Calculated field (avg of reviews)
+  rating: number;                 
   productsCount: number;          // Calculated field
-  isActive: boolean;              // For soft delete
-  createdAt: Date;                // Indexed
+  isActive: boolean;              
+  createdAt: Date;                
   updatedAt: Date;
 }
 
-// MongoDB Indexes for Sellers:
-// - { email: 1 } UNIQUE
-// - { name: 1 }
-// - { createdAt: -1 }
-// - { isActive: 1, rating: -1 } COMPOUND INDEX
-
-// ============================================
-// PRODUCTS COLLECTION/TABLE
-// ============================================
-
 export interface ProductSchema {
-  _id: string;                    // Primary Key
-  sellerId: string;               // Foreign Key -> Sellers._id (INDEXED)
+  _id: string;                    
+  sellerId: string;               
   name: string;                   // Indexed for search
-  description: string;            // Full-text search index
-  price: number;                  // Indexed for range queries
-  category: string;               // Indexed for filtering
+  description: string;            
+  price: number;                  
+  category: string;               
   images: string[];               // Array of image URLs
-  rating: number;                 // Calculated field (avg of reviews)
+  rating: number;                 
   reviewsCount: number;           // Calculated field
   inStock: boolean;               // Indexed
   stock: number;                  // Quantity available
-  isActive: boolean;              // For soft delete
-  createdAt: Date;                // Indexed
+  isActive: boolean;              
+  createdAt: Date;                
   updatedAt: Date;
 }
-
-// MongoDB Indexes for Products:
-// - { sellerId: 1, isActive: 1 } COMPOUND INDEX (most important!)
-// - { category: 1, price: 1 } COMPOUND INDEX for filters
-// - { price: 1 } for price range queries
-// - { name: "text", description: "text" } FULL-TEXT SEARCH
-// - { rating: -1, createdAt: -1 } COMPOUND INDEX for sorting
-// - { inStock: 1 }
-
-// ============================================
-// REVIEWS COLLECTION/TABLE
-// ============================================
 
 export interface ReviewSchema {
   _id: string;                    // Primary Key
   productId: string;              // Foreign Key -> Products._id (INDEXED)
-  sellerId: string;               // Foreign Key -> Sellers._id (INDEXED)
+  sellerId: string;               
   userId: string;                 // Foreign Key -> Users._id
   rating: number;                 // 1-5 stars
   comment: string;
   images: string[];               // Optional review images
   isVerifiedPurchase: boolean;
-  createdAt: Date;                // Indexed
+  createdAt: Date;                
   updatedAt: Date;
 }
 
-// MongoDB Indexes for Reviews:
-// - { productId: 1, createdAt: -1 } COMPOUND INDEX
-// - { sellerId: 1, rating: -1 } COMPOUND INDEX
-// - { userId: 1 }
-
-// ============================================
-// USERS COLLECTION/TABLE (Future implementation)
-// ============================================
 
 export interface UserSchema {
   _id: string;                    // Primary Key
-  email: string;                  // Unique, Indexed
+  email: string;                  
   name: string;
   passwordHash: string;
   role: 'buyer' | 'seller' | 'admin';
@@ -97,9 +56,6 @@ export interface UserSchema {
   updatedAt: Date;
 }
 
-// ============================================
-// ORDERS COLLECTION/TABLE (Future implementation)
-// ============================================
 
 export interface OrderSchema {
   _id: string;                    // Primary Key

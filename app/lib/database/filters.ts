@@ -1,8 +1,3 @@
-/**
- * Database Filter Utilities
- * Helper functions for building optimized database queries
- */
-
 export interface ProductFilters {
   sellerId?: string;
   category?: string;
@@ -15,9 +10,6 @@ export interface ProductFilters {
   offset?: number;
 }
 
-/**
- * Build MongoDB query from filters
- */
 export function buildProductQuery(filters: ProductFilters): Record<string, any> {
   const query: Record<string, any> = {
     isActive: true, // Always exclude soft-deleted products

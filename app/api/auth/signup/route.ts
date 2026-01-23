@@ -12,7 +12,12 @@ export async function POST(request: Request) {
 
   const { data: authData, error: authError } = await supabase.auth.signUp({
     email,
-    password
+    password,
+    options: {
+      data: {
+        role: "seller",
+      },
+    },
   });
 
   if (authError) {
@@ -20,11 +25,21 @@ export async function POST(request: Request) {
   }
 
   if (authData.user) {
-    await supabase
-      .from("profiles")
-      .update({ name })
-      .eq("id", authData.user.id);
+    await supabase.from("users_extra").insert([
+      {
+        user_id: authData.user.id,
+        name,
+        role: "seller",
+      },
+    ]);
+    
   }
+  // if (authData.user) {
+  //   await supabase
+  //     .from("profiles")
+  //     .update({ name })
+  //     .eq("id", authData.user.id);
+  // }
 
   return NextResponse.json({
     ok: true,

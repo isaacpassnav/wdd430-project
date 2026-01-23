@@ -32,11 +32,11 @@ const ScrollToTopButton = () => {
 
   return (
     <div className="scroll-to-top">
-      {isVisible && (
+      {/* {isVisible && (
         <button onClick={scrollToTop} className="scroll-button">
           ↑
         </button>
-      )}
+      )} */}
       <style jsx>{`
         .scroll-to-top {
           position: fixed;

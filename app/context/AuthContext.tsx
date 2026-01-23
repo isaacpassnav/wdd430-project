@@ -23,7 +23,6 @@ const AuthContext = createContext<AuthContextType>({
 });
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
-  
   const supabase = createClient();
   const [user, setUser] = useState<UserData | null>(null);
   const [loading, setLoading] = useState(true);
@@ -34,11 +33,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     try {
       const {
         data: { session },
-        error: sessionError,
       } = await supabase.auth.getSession();
 
       if (!session) {
-
         setUser(null);
         setLoading(false);
         return;
@@ -46,21 +43,29 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
       const authUser = session.user;
 
-      const { data: extra, error: extraError } = await supabase
+      const { data: extra } = await supabase
         .from("users_extra")
         .select("*")
         .eq("user_id", authUser.id)
         .single();
 
-      const userData = {
+      const role =
+        (extra?.role as "buyer" | "seller") ??
+        (authUser.user_metadata?.role as "buyer" | "seller") ??
+        "buyer";
+
+
+      const userData: UserData = {
         id: authUser.id,
         email: authUser.email!,
-        role: (extra?.role || "buyer") as "buyer" | "seller",
+        role,
         name: extra?.name,
       };
+
       setUser(userData);
       setLoading(false);
     } catch (error) {
+      console.error("Error loading user:", error);
       setUser(null);
       setLoading(false);
     }
@@ -69,8 +74,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     loadUser();
 
-    // Listen for auth changes
-    const { data: listener } = supabase.auth.onAuthStateChange((event, session) => {
+    const { data: listener } = supabase.auth.onAuthStateChange(() => {
       loadUser();
     });
 
@@ -91,8 +95,4 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   );
 }
 
-export const useAuth = () => {
-  const context = useContext(AuthContext);
-  console.log("🎯 useAuth called - Context:", context); // DEBUG
-  return context;
-};
+export const useAuth = () => useContext(AuthContext);

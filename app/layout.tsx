@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
-// NOTE: Make sure these font imports are correct based on your setup.
 import { Geist, Geist_Mono } from "next/font/google";
 import ScrollToTopButton from "@/app/ui/ScrollToTopButton";
-// import MainHeader from "@/app/ui/home/main-header"; // Header commented out per request
-// import MainFooter from "@/app/ui/home/main-footer"; // Footer commented out per request
 import { CartProvider } from "@/app/context/CartContext";
 import { AuthProvider } from "@/app/context/AuthContext";
+import WhatsAppButton from "@/app/components/whatsapp/WhatsAppButton";
 import "./globals.css";
 
 // --- FONT DEFINITIONS ---
@@ -29,28 +27,21 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    // Cleaned up whitespace to fix Hydration Error
     <html lang="en">
       <body
-        suppressHydrationWarning={true} 
+        suppressHydrationWarning
         className={`${geistSans.variable} ${geistMono.variable} antialiased flex flex-col min-h-screen`}
       >
-        
-        <AuthProvider> 
+        <AuthProvider>
           <CartProvider>
-            
-            {/* HEADER (Commented out) */}
-            {/* <MainHeader /> */}
 
             {/* MAIN CONTENT */}
             <main className="flex-1">{children}</main>
 
-            {/* FOOTER (Commented out) */}
-            {/* <MainFooter /> */}
-
-            {/* SCROLL TO TOP BUTTON */}
+            {/* GLOBAL UI */}
             <ScrollToTopButton />
-          
+            <WhatsAppButton />
+
           </CartProvider>
         </AuthProvider>
       </body>

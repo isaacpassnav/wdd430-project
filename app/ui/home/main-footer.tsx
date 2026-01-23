@@ -1,8 +1,6 @@
 import Link from 'next/link';
 
 export default function MainFooter() {
-    // Secondary accent color: deep, warm navy (#2C3E50)
-    // Primary accent color: Warm Sage Green (#7E9F8E)
 
     return (
         <footer className="bg-[#2C3E50] text-[#FAF9F6] mt-12">
